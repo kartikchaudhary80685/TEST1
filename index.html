@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Buggs 💜</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:radial-gradient(circle at top,#ffe4ec,#ffb6c1);
+font-family:'Poppins',sans-serif;
+overflow:hidden;
+}
+
+/* Card */
+.card{
+background:white;
+padding:35px 30px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 20px 45px rgba(255,59,111,0.4);
+width:310px;
+animation:pop 1.2s ease;
+position:relative;
+}
+
+@keyframes pop{
+0%{transform:scale(0.6);opacity:0;}
+100%{transform:scale(1);opacity:1;}
+}
+
+h3{
+font-family:'Dancing Script',cursive;
+font-size:28px;
+color:#ff3b6f;
+margin-bottom:20px;
+}
+
+/* Buttons */
+button{
+padding:14px 28px;
+border:none;
+border-radius:30px;
+font-size:16px;
+cursor:pointer;
+margin:8px;
+transition:0.3s;
+}
+
+#yes{
+background:#ff3b6f;
+color:white;
+animation:heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat{
+0%{transform:scale(1);}
+25%{transform:scale(1.1);}
+50%{transform:scale(1);}
+75%{transform:scale(1.15);}
+100%{transform:scale(1);}
+}
+
+#no{
+background:#f1f1f1;
+position:absolute;
+right:25px;
+}
+
+/* Message */
+#msg{
+margin-top:18px;
+color:#ff3b6f;
+font-weight:600;
+font-size:18px;
+display:none;
+animation:fade 1s ease;
+}
+
+@keyframes fade{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+/* Hearts */
+.heart{
+position:fixed;
+bottom:-10px;
+font-size:26px;
+animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(0) scale(1);opacity:1;}
+100%{transform:translateY(-120vh) scale(1.6);opacity:0;}
+}
+
+/* Surprise Popup */
+.popup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:10;
+}
+
+.popup-content{
+background:white;
+padding:30px;
+border-radius:25px;
+width:85%;
+max-width:320px;
+text-align:center;
+animation:zoom 0.6s ease;
+}
+
+@keyframes zoom{
+from{transform:scale(0);opacity:0;}
+to{transform:scale(1);opacity:1;}
+}
+
+.popup-content h2{
+font-family:'Dancing Script',cursive;
+color:#ff3b6f;
+font-size:30px;
+}
+
+.popup-content p{
+color:#555;
+font-size:16px;
+margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h3>Buggs 💜<br>Will you be my Valentine?</h3>
+
+<button id="yes" onclick="yes()">Yes 💜</button>
+<button id="no">No</button>
+
+<p id="msg">
+I knew it Bubu💜<br>
+You already have my heart cutipiee💕
+</p>
+</div>
+
+<!-- Surprise Popup -->
+<div class="popup" id="popup">
+<div class="popup-content">
+<h2>I LOVE YOU BUGGSS 💜</h2>
+<p>
+you just made my whole heart smile 💜,<br>
+Thank you for being my Valentine,<br>
+and for being,<br>
+my favorite person every single day 💜💜<br><br>
+I love you endlessly Meri Jaan💜
+</p>
+</div>
+</div>
+
+<script>
+const no = document.getElementById("no");
+
+no.onmouseover = no.ontouchstart = () => {
+no.style.left = Math.random()*220 + "px";
+no.style.top = Math.random()*130 + "px";
+}
+
+function yes(){
+document.getElementById("msg").style.display = "block";
+
+/* Mobile vibration */
+if (navigator.vibrate) {
+navigator.vibrate([200,100,200,100,300]);
+}
+
+/* Floating hearts */
+setInterval(()=>{
+let h = document.createElement("div");
+h.className = "heart";
+h.innerHTML = "💜";
+h.style.left = Math.random()*100 + "vw";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},250);
+
+/* Surprise popup */
+setTimeout(()=>{
+document.getElementById("popup").style.display = "flex";
+},1800);
+}
+</script>
+
+</body>
+</html>
